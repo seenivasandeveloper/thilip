@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 185" width="100%" role="img" aria-label="SHA-256 + Blockchain Integrity Pipeline">
+  <rect width="1000" height="185" rx="24" fill="#FFFFFF" stroke="#0B57D0" stroke-opacity="0.14" stroke-width="1.5" />
+
+  <!-- Animated Connector Pipes -->
+  <line x1="230" y1="92" x2="310" y2="92" stroke="#0B57D0" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="1.4s" repeatCount="indefinite" />
+  </line>
+  <line x1="510" y1="92" x2="590" y2="92" stroke="#0B57D0" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="1.4s" repeatCount="indefinite" />
+  </line>
+  <line x1="775" y1="92" x2="835" y2="92" stroke="#FF6D3F" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="1.4s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Node 1: Payload -->
+  <g transform="translate(36, 36)">
+    <rect width="194" height="112" rx="18" fill="#F6F8FC" stroke="#0B57D0" stroke-opacity="0.15" />
+    <circle cx="28" cy="30" r="8" fill="#D3E3FD" />
+    <text x="44" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#111827">1. File / Payload</text>
+    <text x="20" y="64" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">tls.enforce=true</text>
+    <text x="20" y="84" font-family="ui-monospace, monospace" font-size="11" fill="#0B57D0">ArrayBuffer Input</text>
+  </g>
+
+  <!-- Node 2: Web Crypto SHA-256 -->
+  <g transform="translate(310, 36)">
+    <rect width="200" height="112" rx="18" fill="#D3E3FD" />
+    <text x="20" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B57D0">2. Web Crypto SHA-256</text>
+    <text x="20" y="62" font-family="ui-monospace, monospace" font-size="11" fill="#111827">crypto.subtle.digest()</text>
+    <rect x="20" y="76" width="160" height="20" rx="10" fill="#FFFFFF" />
+    <text x="30" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#0B57D0">64-char hex digest</text>
+  </g>
+
+  <!-- Node 3: Anchored Block -->
+  <g transform="translate(590, 36)">
+    <rect width="185" height="112" rx="18" fill="#0B57D0" />
+    <text x="20" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">3. Ledger Block #1</text>
+    <text x="20" y="62" font-family="ui-monospace, monospace" font-size="11" fill="#D3E3FD">fileHash + prevHash</text>
+    <text x="20" y="84" font-family="ui-monospace, monospace" font-size="11" fill="#FFFFFF">Immutable Baseline</text>
+  </g>
+
+  <!-- Node 4: Tamper Guard -->
+  <g transform="translate(835, 36)">
+    <rect width="132" height="112" rx="18" fill="#FFF0EB" stroke="#FF6D3F" stroke-opacity="0.35" />
+    <circle cx="66" cy="40" r="14" fill="#FF6D3F">
+      <animate attributeName="r" values="13;16;13" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <path d="M60 40 L64 44 L73 35" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="66" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FF6D3F">Verify / Tamper</text>
+    <text x="66" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#4B5563">Zero-Backend</text>
+  </g>
+</svg>

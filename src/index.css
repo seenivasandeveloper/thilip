@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "tricolor3";
+  default: true;
+  color-scheme: "light";
+
+  /* 60% Neutral Canvas */
+  --color-base-100: #ffffff;
+  --color-base-200: #f6f8fc;
+  --color-base-300: #e8eef7;
+  --color-base-content: #111827;
+
+  /* 30% Primary Cobalt */
+  --color-primary: #0b57d0;
+  --color-primary-content: #ffffff;
+
+  /* 10% Complementary Coral-Amber */
+  --color-secondary: #ff6d3f;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #d3e3fd;
+  --color-accent-content: #0b57d0;
+
+  --color-neutral: #111827;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #0b57d0;
+  --color-success: #1e8e3e;
+  --color-warning: #ff6d3f;
+  --color-error: #d93025;
+}
+
+@layer base {
+  :root {
+    --c1-canvas: #ffffff;
+    --c1-surface: #f6f8fc;
+    --c2-cobalt: #0b57d0;
+    --c2-cobalt-soft: #d3e3fd;
+    --c3-coral: #ff6d3f;
+    --c3-coral-soft: #fff0eb;
+
+    /* Component tokens for React Bits & Magic UI */
+    --c-surface: #ffffff;
+    --c-surface-alt: #f6f8fc;
+    --c-border: rgba(11, 87, 208, 0.14);
+    --c-ink: #111827;
+    --c-muted: #4b5563;
+    --c-accent: #0b57d0;
+    --c-accent-ink: #ffffff;
+    --c-circuit-dot: rgba(11, 87, 208, 0.14);
+    --c-circuit-ray: 11, 87, 208;
+    --c-circuit-ray-2: 255, 109, 63;
+
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--c1-canvas);
+    color: #111827;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  }
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes svg-dash-flow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-svg-flow {
+  stroke-dasharray: 6 6;
+  animation: svg-dash-flow 2.2s linear infinite;
+}
+
+@keyframes svg-pulse-ring {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.animate-svg-pulse {
+  transform-origin: center;
+  animation: svg-pulse-ring 3s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateY(calc(var(--radius) * 1px)) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateY(calc(var(--radius) * 1px)) rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit var(--duration, 22s) linear infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 2.8s ease-in-out infinite;
+}
+
+@keyframes float-3d {
+  0%,
+  100% {
+    transform: translateZ(80px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(80px) translateY(-8px);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d var(--float-dur, 4.4s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-float-3d:hover,
+.animate-float-3d:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-svg-flow,
+  .animate-svg-pulse,
+  .animate-orbit,
+  .animate-shimmer-sweep,
+  .animate-float-3d {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

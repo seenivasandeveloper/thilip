@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" role="img" aria-label="Thiliphaaran KGM — Cybersecurity and Application Security Engineer Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F6F8FC" />
+      <stop offset="100%" stop-color="#EAF1FD" />
+    </linearGradient>
+    <linearGradient id="blobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B57D0" />
+      <stop offset="62%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#FF6D3F" />
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.2" fill="#0B57D0" fill-opacity="0.16" />
+    </pattern>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0B57D0" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Base 60% Neutral Canvas -->
+  <rect width="1200" height="340" rx="28" fill="url(#bgGrad)" />
+  <rect width="1200" height="340" rx="28" fill="url(#dotGrid)" />
+  <rect x="1.5" y="1.5" width="1197" height="337" rx="26.5" fill="none" stroke="#0B57D0" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Animated CircuitFlash Energy Rays -->
+  <path d="M40 72 H340 L370 102 H620" fill="none" stroke="#0B57D0" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="10 8">
+    <animate attributeName="stroke-dashoffset" values="36;0" dur="2.2s" repeatCount="indefinite" />
+  </path>
+  <path d="M40 284 H440 L470 254 H760" fill="none" stroke="#FF6D3F" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8">
+    <animate attributeName="stroke-dashoffset" values="0;36" dur="2.6s" repeatCount="indefinite" />
+  </path>
+  <circle cx="340" cy="72" r="4" fill="#0B57D0">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="470" cy="254" r="4" fill="#FF6D3F">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.1s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Left Content: Status Pill -->
+  <g transform="translate(56, 48)">
+    <rect width="318" height="32" rx="16" fill="#FFF0EB" stroke="#FF6D3F" stroke-opacity="0.25" />
+    <circle cx="20" cy="16" r="4.5" fill="#FF6D3F">
+      <animate attributeName="r" values="3.5;5.5;3.5" dur="1.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0.5;1" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <text x="34" y="20" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FF6D3F" letter-spacing="0.4">
+      STATUS: OPEN TO VAPT &amp; APPSEC ROLES
+    </text>
+  </g>
+
+  <!-- Left Content: TechText Wordmark -->
+  <text x="56" y="132" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#111827" letter-spacing="-1.2">
+    THILIPHAARAN KGM
+  </text>
+  <line x1="56" y1="144" x2="480" y2="144" stroke="#0B57D0" stroke-opacity="0.3" stroke-dasharray="4 4" stroke-width="1.5">
+    <animate attributeName="stroke-dashoffset" values="16;0" dur="1.8s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Left Content: Role Pill -->
+  <g transform="translate(56, 162)">
+    <rect width="372" height="34" rx="17" fill="#D3E3FD" />
+    <text x="18" y="22" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0B57D0">
+      Application Security · VAPT · REST API · SHA-256
+    </text>
+  </g>
+
+  <!-- Left Content: Subheadline -->
+  <text x="56" y="226" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111827">
+    Securing Modern Applications Before Attackers Strike.
+  </text>
+  <text x="56" y="250" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5" fill="#4B5563">
+    B.E. CSE Cyber Security (2022–2026) · 8.0 CGPA · Coimbatore, India
+  </text>
+
+  <!-- Left Content: Metric Pills -->
+  <g transform="translate(56, 272)">
+    <rect width="128" height="34" rx="12" fill="#FFFFFF" stroke="#0B57D0" stroke-opacity="0.16" />
+    <text x="14" y="22" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B57D0">8.0 CGPA</text>
+
+    <rect x="140" width="144" height="34" rx="12" fill="#FFFFFF" stroke="#0B57D0" stroke-opacity="0.16" />
+    <text x="154" y="22" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">2 Internships</text>
+
+    <rect x="296" width="160" height="34" rx="12" fill="#FFF0EB" stroke="#FF6D3F" stroke-opacity="0.22" />
+    <text x="310" y="22" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FF6D3F">3+ IBM/Oracle Certs</text>
+  </g>
+
+  <!-- Right 3D Stage: Orbiting Rings + Organic Blob + Shield Emblem -->
+  <g transform="translate(970, 170)">
+    <!-- Outer Dashed Orbit -->
+    <circle r="128" fill="none" stroke="#0B57D0" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="26s" repeatCount="indefinite" />
+    </circle>
+    <circle r="102" fill="none" stroke="#FF6D3F" stroke-opacity="0.25" stroke-width="1.5">
+      <animate attributeName="r" values="98;108;98" dur="3.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.35;0.15;0.35" dur="3.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Organic Solid 3D Blob -->
+    <path d="M-76,-48 C-46,-96 42,-98 76,-54 C106,-14 96,64 46,88 C-8,112 -84,88 -96,34 C-106,-8 -96,-20 -76,-48 Z" fill="url(#blobGrad)" filter="url(#softShadow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="4.8s" repeatCount="indefinite" />
+    </path>
+
+    <!-- Center AppSec Shield -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="4.2s" repeatCount="indefinite" />
+      <path d="M0,-44 L36,-28 V4 C36,28 18,46 0,54 C-18,46 -36,28 -36,4 V-28 Z" fill="#FFFFFF" fill-opacity="0.96" />
+      <path d="M-12,3 L-3,12 L15,-8" fill="none" stroke="#0B57D0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="0">
+        <animate attributeName="stroke-dashoffset" values="40;0;0" dur="3s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    <!-- Floating Role Chips -->
+    <g transform="translate(-140, -78)">
+      <animateTransform attributeName="transform" type="translate" values="-140,-78; -140,-85; -140,-78" dur="3.8s" repeatCount="indefinite" />
+      <rect width="84" height="28" rx="14" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="1.5" />
+      <text x="16" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0B57D0">OWASP</text>
+    </g>
+
+    <g transform="translate(64, -74)">
+      <animateTransform attributeName="transform" type="translate" values="64,-74; 64,-82; 64,-74" dur="4.4s" repeatCount="indefinite" />
+      <rect width="84" height="28" rx="14" fill="#FFFFFF" stroke="#FFF0EB" stroke-width="1.5" />
+      <text x="16" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#FF6D3F">API Auth</text>
+    </g>
+
+    <g transform="translate(-148, 48)">
+      <animateTransform attributeName="transform" type="translate" values="-148,48; -148,55; -148,48" dur="4.6s" repeatCount="indefinite" />
+      <rect width="94" height="28" rx="14" fill="#D3E3FD" />
+      <text x="15" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0B57D0">Wireshark</text>
+    </g>
+
+    <g transform="translate(58, 52)">
+      <animateTransform attributeName="transform" type="translate" values="58,52; 58,45; 58,52" dur="4.0s" repeatCount="indefinite" />
+      <rect width="88" height="28" rx="14" fill="#FFF0EB" />
+      <text x="17" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#FF6D3F">SHA-256</text>
+    </g>
+  </g>
+</svg>

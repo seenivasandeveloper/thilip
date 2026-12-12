@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thiliphaaran.github.io/sitemap.xml
