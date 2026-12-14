@@ -6,8 +6,12 @@ import HeroSection from "./components/sections/HeroSection";
 import CommandPalette from "./components/ui/CommandPalette";
 import ProjectModal from "./components/modals/ProjectModal";
 import AtsResumeModal from "./components/modals/AtsResumeModal";
+import SecurityLoader from "./components/ui/SecurityLoader";
 import { ScrollProgressBar } from "./components/ui/MotionPrimitives";
 import { PROFILE } from "./data/portfolioData";
+
+// Adjust minimum preloader display duration (in milliseconds)
+const MIN_LOADER_DURATION_MS = 1400;
 
 const AboutSection = lazy(() => import("./components/sections/AboutSection"));
 const ProjectsSection = lazy(() => import("./components/sections/ProjectsSection"));
@@ -25,6 +29,7 @@ function SectionFallback() {
 }
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -40,6 +45,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SecurityLoader
+        isLoading={isLoading}
+        minDurationMs={MIN_LOADER_DURATION_MS}
+        onComplete={() => setIsLoading(false)}
+      />
       <div className="min-h-screen bg-white text-[#1D1D1F]">
         <ScrollProgressBar />
         <a
