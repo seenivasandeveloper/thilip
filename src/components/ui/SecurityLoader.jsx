@@ -52,22 +52,13 @@ export default function SecurityLoader({
                   transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] }
                 }
           }
-          className="no-print fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6"
-          style={{
-            backgroundColor: "var(--c1-canvas)",
-            color: "var(--c-ink)"
-          }}
+          className="no-print fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#0A2472] px-6 text-[#F8FAFC]"
         >
           <motion.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex flex-col items-center rounded-[32px] px-10 py-9 backdrop-blur-xl"
-            style={{
-              backgroundColor: "var(--c1-surface)",
-              border: "1px solid var(--c-border)",
-              boxShadow: "0 24px 60px -18px rgba(11, 87, 208, 0.15)"
-            }}
+            className="relative flex flex-col items-center rounded-[28px] border border-white/16 bg-[#123999] px-10 py-9 shadow-2xl"
           >
             {/* Centerpiece: Rotating VAPT Radar Sweep + AppSec Shield Lock */}
             <div className="relative flex h-24 w-24 items-center justify-center">

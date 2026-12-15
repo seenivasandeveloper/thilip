@@ -13,6 +13,7 @@ export default function ProfileCard({
   location,
   status,
   backDetails,
+  dark = false,
   className
 }) {
   const [flipped, setFlipped] = useState(false);
@@ -47,17 +48,33 @@ export default function ProfileCard({
         className="preserve-3d relative min-h-[430px] w-full"
       >
         {/* Front Face */}
-        <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-3xl bg-white p-7 shadow-[0_16px_40px_-14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.06]">
+        <div
+          className={`backface-hidden absolute inset-0 flex flex-col justify-between rounded-[28px] p-7 ${
+            dark ? "apple-bento-dark text-[#F5F5F7]" : "apple-bento-light text-[#1D1D1F]"
+          }`}
+        >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ea] px-3 py-1 text-[11px] font-medium text-[#137333]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1e8e3e]" />
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium ${
+                dark
+                  ? "bg-[#30D158]/15 text-[#30D158]"
+                  : "bg-[#e6f4ea] text-[#137333]"
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
               {status}
             </span>
-            <span className="font-mono text-[11px] text-[#5f6368]">2026</span>
+            <span className={`font-mono text-[11px] ${dark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+              2026
+            </span>
           </div>
 
           <div className="my-4 flex flex-col items-center text-center">
-            <div className="relative h-40 w-40 overflow-hidden rounded-3xl bg-[#f0f4f9] ring-1 ring-black/[0.05]">
+            <div
+              className={`relative h-40 w-40 overflow-hidden rounded-[24px] ring-1 ${
+                dark ? "bg-[#161617] ring-white/10" : "bg-[#F5F5F7] ring-black/[0.06]"
+              }`}
+            >
               <img
                 src={avatarSrc}
                 alt={name}
@@ -68,15 +85,23 @@ export default function ProfileCard({
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#1d1d1f]">{name}</h3>
-            <p className="mt-1 text-sm font-medium text-[#0b57d0]">{title}</p>
-            <p className="mt-1 text-xs text-[#5f6368]">{location}</p>
+            <h3 className={`mt-4 text-xl font-semibold tracking-tight ${dark ? "text-[#F5F5F7]" : "text-[#1D1D1F]"}`}>
+              {name}
+            </h3>
+            <p className={`mt-1 text-sm font-medium ${dark ? "text-[#2997FF]" : "text-[#0071E3]"}`}>
+              {title}
+            </p>
+            <p className={`mt-1 text-xs ${dark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>{location}</p>
           </div>
 
           <button
             type="button"
             onClick={() => setFlipped(true)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f0f4f9] px-4 py-2.5 text-xs font-semibold text-[#0b57d0] transition hover:bg-[#e1e8f2]"
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium transition ${
+              dark
+                ? "bg-white/[0.08] text-[#2997FF] hover:bg-white/[0.14]"
+                : "bg-[#F5F5F7] text-[#0071E3] hover:bg-[#E8E8ED]"
+            }`}
           >
             <RotateCw className="h-3.5 w-3.5" />
             View Verified Credentials
@@ -85,7 +110,7 @@ export default function ProfileCard({
 
         {/* Back Face */}
         <div
-          className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-3xl bg-[#1d1d1f] p-7 text-white shadow-[0_16px_40px_-14px_rgba(0,0,0,0.2)]"
+          className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[28px] border border-white/18 bg-[#0A2472] p-7 text-white shadow-[0_16px_40px_-14px_rgba(4,16,56,0.55)]"
           style={{ transform: "rotateY(180deg)" }}
         >
           <div>

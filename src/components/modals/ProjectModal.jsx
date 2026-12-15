@@ -6,8 +6,8 @@ export default function ProjectModal({ project, onClose }) {
   return (
     <Dialog.Root open={Boolean(project)} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="no-print fixed inset-0 z-50 bg-black/35 backdrop-blur-sm" />
-        <Dialog.Content className="no-print fixed top-1/2 left-1/2 z-50 max-h-[86vh] w-[min(680px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-black/10 bg-white p-7 text-[#1d1d1f] shadow-2xl">
+        <Dialog.Overlay className="no-print fixed inset-0 z-50 bg-black/50 backdrop-blur-md" />
+        <Dialog.Content className="no-print fixed top-1/2 left-1/2 z-50 max-h-[86vh] w-[min(680px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[28px] border border-white/18 bg-[#0E328C]/95 p-7 text-[#F8FAFC] shadow-2xl backdrop-blur-xl">
           {project && (
             <>
               <div className="flex items-start justify-between gap-4 border-b border-black/[0.08] pb-4">

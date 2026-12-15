@@ -1,7 +1,8 @@
 import ProfileCard from "../reactbits/ProfileCard";
 import { HoverCard, RevealInOut } from "../ui/MotionPrimitives";
 import { ApiKeySvg, PacketEyeSvg, VaptShieldSvg } from "../graphics/StudioGraphics";
-import { CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
+import { useSectionDark } from "../../lib/ThemeContext";
+import { CERTIFICATIONS, PROFILE, VAPT_STACK_CARDS } from "../../data/portfolioData";
 
 const PILLARS = [
   {
@@ -22,12 +23,46 @@ const PILLARS = [
 ];
 
 export default function AboutSection() {
+  const isDark = useSectionDark("light");
+
   return (
-    <section id="about" className="bg-[#F6F8FC] py-24 sm:py-28">
-      <RevealInOut className="mx-auto w-full max-w-[1040px] px-6">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+    <section
+      id="about"
+      className={`py-24 transition-colors duration-300 sm:py-28 ${
+        isDark ? "bg-[#0E328C] text-[#F8FAFC]" : "bg-[#F5F7FC] text-[#1D1D1F]"
+      }`}
+    >
+      <div className="mx-auto w-full max-w-[1120px] px-6">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          {/* Sticky Scrollytelling Left Column */}
+          <div className="space-y-6 lg:sticky lg:top-20 lg:col-span-5">
+            <div>
+              <span
+                className={`inline-block rounded-full border px-3.5 py-1 text-xs font-medium ${
+                  isDark
+                    ? "border-white/15 bg-white/[0.06] text-[#38BDF8]"
+                    : "border-black/[0.08] bg-white text-[#0071E3]"
+                }`}
+              >
+                About &amp; Practice
+              </span>
+
+              <h2
+                className={`mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl ${
+                  isDark ? "text-[#F8FAFC]" : "text-[#1D1D1F]"
+                }`}
+              >
+                Security engineering built around clarity and developer remediation.
+              </h2>
+
+              <p className={`mt-3 text-sm leading-relaxed sm:text-base ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                I uncover exploitable flaws before attackers strike—translating manual testing into
+                reproducible proof-of-concepts and verifiable fixes.
+              </p>
+            </div>
+
             <ProfileCard
+              dark={isDark}
               avatarSrc={PROFILE.avatarImage}
               name={PROFILE.displayName}
               title={PROFILE.role}
@@ -41,41 +76,66 @@ export default function AboutSection() {
             />
           </div>
 
-          <div className="lg:col-span-7">
-            <span className="inline-block rounded-full bg-[#D3E3FD] px-3.5 py-1 text-xs font-semibold text-[#0B57D0]">
-              About &amp; Practice
-            </span>
-
-            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#111827] sm:text-4xl">
-              Security engineering built around clarity and developer remediation.
-            </h2>
-
-            <p className="mt-4 text-base leading-relaxed text-[#4B5563]">
-              I uncover exploitable flaws before attackers strike—translating manual testing into
-              reproducible proof-of-concepts and verifiable fixes.
-            </p>
-
-            <div className="mt-8 space-y-4">
+          {/* Scrolling Right Column: Core Pillars + VAPT Methodology Strip */}
+          <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-4">
               {PILLARS.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <HoverCard
                     key={item.title}
-                    delay={idx * 0.08}
-                    className="flex items-start gap-4 rounded-[24px] bg-white p-5 shadow-[0_4px_16px_-6px_rgba(11,87,208,0.08)]"
+                    delay={idx * 0.06}
+                    className={`flex items-start gap-4 rounded-[24px] p-6 ${
+                      isDark ? "apple-bento-dark text-[#F8FAFC]" : "apple-bento-light text-[#1D1D1F]"
+                    }`}
                   >
                     <Icon className="h-10 w-10 shrink-0" />
                     <div>
-                      <h3 className="text-base font-semibold text-[#111827]">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#4B5563]">{item.desc}</p>
+                      <h3 className={`text-base font-semibold ${isDark ? "text-[#F8FAFC]" : "text-[#1D1D1F]"}`}>
+                        {item.title}
+                      </h3>
+                      <p className={`mt-1.5 text-sm leading-relaxed ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                        {item.desc}
+                      </p>
                     </div>
                   </HoverCard>
                 );
               })}
             </div>
+
+            {/* 4-Step VAPT Methodology Bento Strip */}
+            <RevealInOut delay={0.12}>
+              <h3
+                className={`mb-3 text-xs font-semibold tracking-wider uppercase ${
+                  isDark ? "text-[#93C5FD]" : "text-[#6E6E73]"
+                }`}
+              >
+                End-to-End Assessment Workflow
+              </h3>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {VAPT_STACK_CARDS.map((card) => (
+                  <div
+                    key={card.step}
+                    className={`rounded-[22px] p-5 ${
+                      isDark ? "apple-bento-dark" : "apple-bento-light"
+                    }`}
+                  >
+                    <span className={`font-mono text-[11px] font-semibold ${isDark ? "text-[#38BDF8]" : "text-[#0071E3]"}`}>
+                      {card.step}
+                    </span>
+                    <h4 className={`mt-1.5 text-sm font-semibold ${isDark ? "text-white" : "text-[#1D1D1F]"}`}>
+                      {card.title}
+                    </h4>
+                    <p className={`mt-1.5 text-xs leading-relaxed ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                      {card.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </RevealInOut>
           </div>
         </div>
-      </RevealInOut>
+      </div>
     </section>
   );
 }

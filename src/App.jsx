@@ -8,6 +8,7 @@ import ProjectModal from "./components/modals/ProjectModal";
 import AtsResumeModal from "./components/modals/AtsResumeModal";
 import SecurityLoader from "./components/ui/SecurityLoader";
 import { ScrollProgressBar } from "./components/ui/MotionPrimitives";
+import { ThemeProvider, useThemeMode } from "./lib/ThemeContext";
 import { PROFILE } from "./data/portfolioData";
 
 // Adjust minimum preloader display duration (in milliseconds)
@@ -22,17 +23,18 @@ const ContactFooterSection = lazy(() => import("./components/sections/ContactFoo
 
 function SectionFallback() {
   return (
-    <div className="mx-auto w-full max-w-[1080px] px-6 py-16">
-      <div className="h-40 w-full rounded-3xl bg-[#F6F8FC]" />
+    <div className="mx-auto w-full max-w-[1040px] px-6 py-16">
+      <div className="h-40 w-full rounded-[28px] border border-white/15 bg-[#0E328C]" />
     </div>
   );
 }
 
-export default function App() {
+function AppShell() {
   const [isLoading, setIsLoading] = useState(true);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const { themeMode } = useThemeMode();
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -43,6 +45,8 @@ export default function App() {
     }
   }, []);
 
+  const isLightRoot = themeMode === "light";
+
   return (
     <MotionConfig reducedMotion="user">
       <SecurityLoader
@@ -50,53 +54,65 @@ export default function App() {
         minDurationMs={MIN_LOADER_DURATION_MS}
         onComplete={() => setIsLoading(false)}
       />
-      <div className="min-h-screen bg-white text-[#1D1D1F]">
+      <div
+        className={`min-h-screen transition-colors duration-300 ${
+          isLightRoot ? "bg-[#F5F7FC] text-[#1D1D1F]" : "bg-[#0A2472] text-[#F8FAFC]"
+        }`}
+      >
         <ScrollProgressBar />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0B57D0] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0071E3] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>
 
-      <Navbar
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
+        <Navbar
+          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
+        />
 
-      <main id="main-content" className="no-print">
-        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+        <main id="main-content" className="no-print">
+          <HeroSection onOpenResume={() => setResumeOpen(true)} />
 
-        <Suspense fallback={<SectionFallback />}>
-          <AboutSection />
-          <ProjectsSection onOpenProject={(p) => setSelectedProject(p)} />
-          <Sha256Lab />
-          <SkillsSection />
-          <ExperienceCertsSection />
-          <ContactFooterSection onOpenResume={() => setResumeOpen(true)} />
-        </Suspense>
-      </main>
+          <Suspense fallback={<SectionFallback />}>
+            <AboutSection />
+            <ProjectsSection onOpenProject={(p) => setSelectedProject(p)} />
+            <Sha256Lab />
+            <SkillsSection />
+            <ExperienceCertsSection />
+            <ContactFooterSection onOpenResume={() => setResumeOpen(true)} />
+          </Suspense>
+        </main>
 
-      <CommandPalette
-        open={paletteOpen}
-        onOpenChange={setPaletteOpen}
-        onSelectProject={(p) => setSelectedProject(p)}
-        onOpenResume={() => setResumeOpen(true)}
-        onCopyEmail={handleCopyEmail}
-      />
+        <CommandPalette
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          onSelectProject={(p) => setSelectedProject(p)}
+          onOpenResume={() => setResumeOpen(true)}
+          onCopyEmail={handleCopyEmail}
+        />
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
 
-      <AtsResumeModal
-        open={resumeOpen}
-        onClose={() => setResumeOpen(false)}
-      />
+        <AtsResumeModal
+          open={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+        />
 
-      <Toaster theme="light" position="bottom-right" richColors />
+        <Toaster theme={isLightRoot ? "light" : "dark"} position="bottom-right" richColors />
       </div>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppShell />
+    </ThemeProvider>
   );
 }

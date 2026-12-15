@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
-import GooeyNav from "../reactbits/GooeyNav";
+import { Contrast, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { BrandLogoSvg } from "../graphics/StudioGraphics";
+import { useThemeMode } from "../../lib/ThemeContext";
 import { PROFILE } from "../../data/portfolioData";
 
 const NAV_ITEMS = [
@@ -14,9 +14,18 @@ const NAV_ITEMS = [
   { href: "#contact", label: "Contact" }
 ];
 
+const THEME_LABELS = {
+  keynote: { label: "Keynote", icon: Contrast },
+  dark: { label: "Dark", icon: Moon },
+  light: { label: "Light", icon: Sun }
+};
+
 export default function Navbar({ onOpenPalette, onOpenResume }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState("#about");
+  const { themeMode, cycleTheme } = useThemeMode();
+  const isLight = themeMode === "light";
+  const ThemeIcon = THEME_LABELS[themeMode]?.icon ?? Contrast;
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main section[id]"));
@@ -36,57 +45,104 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
   }, []);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
-      <div className="navbar mx-auto min-h-16 w-full max-w-[1120px] justify-between gap-4 px-6">
+    <header
+      className={`no-print sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-[180%] transition-colors duration-300 ${
+        isLight
+          ? "border-black/[0.08] bg-white/85 text-[#1D1D1F]"
+          : "border-white/[0.14] bg-[#0A2472]/88 text-[#F8FAFC]"
+      }`}
+    >
+      <div className="mx-auto flex h-12 w-full max-w-[1080px] items-center justify-between gap-4 px-5">
         <a
           href="#hero"
-          className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#111827]"
+          className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-tight"
         >
           <BrandLogoSvg />
           <span>{PROFILE.displayName}</span>
         </a>
 
-        {/* React Bits GooeyNav + Scroll-Spy */}
-        <nav className="hidden lg:flex" aria-label="Primary navigation">
-          <GooeyNav
-            items={NAV_ITEMS}
-            activeHref={activeId}
-            onSelect={(href) => setActiveId(href)}
-          />
+        {/* Clean Apple Global Nav Links */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const active = activeId === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setActiveId(item.href)}
+                className={`relative rounded-full px-3 py-1 text-xs font-normal tracking-tight transition-colors ${
+                  active
+                    ? isLight
+                      ? "font-medium text-[#1D1D1F]"
+                      : "font-medium text-white"
+                    : isLight
+                      ? "text-[#6E6E73] hover:text-[#1D1D1F]"
+                      : "text-[#BFDBFE] hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="apple-nav-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className={`absolute inset-0 -z-10 rounded-full ${
+                      isLight ? "bg-black/[0.06]" : "bg-white/[0.1]"
+                    }`}
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <motion.button
+        <div className="flex items-center gap-2">
+          <button
             type="button"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={onOpenPalette}
-            aria-label="Open quick jump search"
-            className="btn btn-sm h-9 rounded-full border border-[#0B57D0]/15 bg-[#F6F8FC] px-3.5 text-xs font-medium text-[#111827] hover:border-[#0B57D0]/30 hover:bg-[#D3E3FD]"
+            onClick={cycleTheme}
+            title={`Theme: ${THEME_LABELS[themeMode].label} (click to switch)`}
+            aria-label={`Switch theme mode, current: ${THEME_LABELS[themeMode].label}`}
+            className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition ${
+              isLight
+                ? "border-black/10 bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]"
+                : "border-white/15 bg-white/[0.07] text-[#F5F5F7] hover:bg-white/[0.14]"
+            }`}
           >
-            <Search className="h-3.5 w-3.5 text-[#0B57D0]" />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="kbd kbd-xs border-0 bg-white font-mono text-[10px] text-[#4B5563]">⌘K</kbd>
-          </motion.button>
+            <ThemeIcon className="h-3 w-3 text-[#2997FF]" />
+            <span className="hidden sm:inline">{THEME_LABELS[themeMode].label}</span>
+          </button>
 
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -1 }}
-            whileTap={{ y: 2 }}
+            onClick={onOpenPalette}
+            aria-label="Open Spotlight search"
+            className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition ${
+              isLight
+                ? "border-black/10 bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]"
+                : "border-white/15 bg-white/[0.07] text-[#F5F5F7] hover:bg-white/[0.14]"
+            }`}
+          >
+            <Search className="h-3 w-3 opacity-75" />
+            <kbd className="font-mono text-[10px] opacity-70">⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenResume}
-            className="btn btn-sm hidden h-9 rounded-full border-0 bg-[#0B57D0] px-4 text-xs font-semibold text-white shadow-[0_3px_0_#0842A0] transition-all hover:bg-[#0842A0] active:translate-y-0.5 active:shadow-none sm:inline-flex"
+            className="hidden h-7 items-center rounded-full bg-[#0071E3] px-3.5 text-[11px] font-medium text-white transition hover:bg-[#0077ED] sm:inline-flex"
           >
             ATS Resume
-          </motion.button>
+          </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="btn btn-sm btn-circle border-0 bg-[#F6F8FC] text-[#111827] lg:hidden"
+            className={`inline-flex h-7 w-7 items-center justify-center rounded-full lg:hidden ${
+              isLight ? "bg-[#F5F5F7] text-[#1D1D1F]" : "bg-white/10 text-white"
+            }`}
             aria-expanded={mobileOpen}
             aria-label="Toggle mobile navigation"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>
@@ -99,9 +155,13 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
             aria-label="Mobile navigation"
-            className="overflow-hidden border-t border-black/[0.06] bg-white px-6 py-4 lg:hidden"
+            className={`overflow-hidden border-t px-6 py-4 lg:hidden ${
+              isLight
+                ? "border-black/[0.08] bg-white/95 text-[#1D1D1F]"
+                : "border-white/15 bg-[#0A2472]/95 text-[#F8FAFC]"
+            }`}
           >
-            <ul className="divide-y divide-black/[0.06]">
+            <ul className={`divide-y ${isLight ? "divide-black/[0.08]" : "divide-white/10"}`}>
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a
@@ -112,8 +172,10 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
                     }}
                     className={`block py-3 text-sm font-medium transition-colors ${
                       activeId === item.href
-                        ? "text-[#0B57D0]"
-                        : "text-[#111827] hover:text-[#0B57D0]"
+                        ? "text-[#0071E3]"
+                        : isLight
+                          ? "text-[#1D1D1F]"
+                          : "text-[#F5F5F7]"
                     }`}
                   >
                     {item.label}
@@ -127,7 +189,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
                     setMobileOpen(false);
                     onOpenResume();
                   }}
-                  className="btn btn-primary w-full rounded-full text-xs font-semibold"
+                  className="w-full rounded-full bg-[#0071E3] py-2.5 text-xs font-medium text-white"
                 >
                   View / Print ATS Resume
                 </button>

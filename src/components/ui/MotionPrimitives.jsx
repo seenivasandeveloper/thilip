@@ -17,9 +17,9 @@ export function ScrollProgressBar() {
       style={{
         scaleX,
         transformOrigin: "0%",
-        background: "linear-gradient(90deg, #0B57D0 0%, #FF6D3F 100%)"
+        background: "linear-gradient(90deg, #0071E3 0%, #2997FF 60%, #BF5AF2 100%)"
       }}
-      className="no-print fixed top-0 right-0 left-0 z-50 h-[3px]"
+      className="no-print fixed top-0 right-0 left-0 z-50 h-[2px]"
     />
   );
 }

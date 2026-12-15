@@ -10,7 +10,6 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/thiliphaaran",
   github: "https://github.com/thiliphaaran",
   statusBadge: "STATUS: OPEN TO VAPT & APPSEC ROLES",
-  heroImage: "/images/thiliphaaran-hero.png",
   avatarImage: "/images/thiliphaaran-avatar.png"
 };
 

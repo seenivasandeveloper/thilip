@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
+  ChevronDown,
   ChevronRight,
   Download,
   FileCheck2,
@@ -9,83 +10,69 @@ import {
   Link2,
   Mail,
   MessageSquarePlus,
-  ShieldAlert
+  ShieldAlert,
+  Terminal
 } from "lucide-react";
 import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { toast } from "sonner";
-import CircuitFlash from "../reactbits/CircuitFlash";
 import TechText from "../reactbits/TechText";
 import RotatingText from "../reactbits/RotatingText";
 import ShimmerButton from "../magicui/ShimmerButton";
-import OrbitingCircles from "../magicui/OrbitingCircles";
 import NumberTicker from "../magicui/NumberTicker";
 import CopyButton from "../originui/CopyButton";
+import { useSectionDark } from "../../lib/ThemeContext";
 import { INQUIRY_CATEGORIES, PROFILE, ROTATING_ROLES } from "../../data/portfolioData";
 
-const FLOATING_RESPONSIBILITIES = [
+const SECURITY_CHIPS = [
   {
     icon: ShieldAlert,
-    label: "VAPT",
-    tip: "OWASP Top 10 & Manual VAPT",
-    pos: "top-6 -left-2 sm:left-0",
-    tone: "bg-white text-[#0B57D0] border-[#D3E3FD]",
-    dur: "4.2s",
-    delay: "0s"
+    label: "OWASP Top 10",
+    cmd: "burpsuite --audit owasp-top10 --target app.scope",
+    detail: "Black/grey-box VAPT for SQLi, XSS & Broken Auth via Burp Suite & OWASP ZAP"
   },
   {
     icon: KeyRound,
     label: "API Auth",
-    tip: "REST API Security & BOLA/JWT",
-    pos: "top-10 -right-2 sm:right-0",
-    tone: "bg-white text-[#FF6D3F] border-[#FFF0EB]",
-    dur: "4.8s",
-    delay: "-1.1s"
+    cmd: "postman-fuzz --check bola,idor,jwt-alg-none",
+    detail: "REST API auditing for BOLA/IDOR, JWT flaws & fuzzing via Postman & Burp Intruder"
   },
   {
     icon: Activity,
     label: "Wireshark",
-    tip: "Wireshark Packet & ARP Analysis",
-    pos: "top-1/2 -left-4 sm:-left-6",
-    tone: "bg-[#D3E3FD] text-[#0B57D0] border-white",
-    dur: "5.2s",
-    delay: "-2.2s"
+    cmd: "tshark -r capture.pcap -Y 'tcp.flags.syn==1 || dns'",
+    detail: "PCAP stream dissection & Nmap NSE enumeration across TCP, UDP, ARP & DNS"
   },
   {
     icon: Link2,
     label: "SHA-256",
-    tip: "SHA-256 & Blockchain Integrity",
-    pos: "top-1/2 -right-4 sm:-right-6",
-    tone: "bg-[#FFF0EB] text-[#FF6D3F] border-white",
-    dur: "4.6s",
-    delay: "-0.7s"
+    cmd: "shasum -a 256 payload-config.txt --anchor ledger",
+    detail: "Tamper-evident file integrity hashing anchored to immutable ledger blocks"
   },
   {
     icon: FileCheck2,
     label: "CVSS v3.1",
-    tip: "CVSS v3.1 & Patch Retesting",
-    pos: "-bottom-3 left-1/2 -translate-x-1/2",
-    tone: "bg-white text-[#111827] border-[#D3E3FD]",
-    dur: "5.5s",
-    delay: "-1.6s"
+    cmd: "cvss-score --vector AV:N/AC:L/PR:N/UI:N --verify-patch",
+    detail: "Actionable PoC reporting, severity scoring & developer patch verification"
   }
 ];
 
 export default function HeroSection({ onOpenResume }) {
+  const isDark = useSectionDark("dark");
   const enquiryDialogRef = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [activeChip, setActiveChip] = useState(SECURITY_CHIPS[0]);
+  const [hudTilt, setHudTilt] = useState({ yaw: 0, pitch: 0 });
   const [inqCategory, setInqCategory] = useState(INQUIRY_CATEGORIES[0]);
   const [inqName, setInqName] = useState("");
   const [inqEmail, setInqEmail] = useState("");
   const [inqMsg, setInqMsg] = useState("");
   const prefersReduced = useReducedMotion();
 
-  function handleStageMove(e) {
+  function handleHudMove(e) {
     if (prefersReduced) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const rx = (0.5 - (e.clientY - rect.top) / rect.height) * 6;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-    setTilt({ rx, ry });
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setHudTilt({ yaw: Math.round(nx * 24), pitch: Math.round(-ny * 24) });
   }
 
   function submitEnquiry(e) {
@@ -106,90 +93,113 @@ export default function HeroSection({ onOpenResume }) {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-white pt-12 pb-24 sm:pt-18 sm:pb-28"
+      className={`relative flex min-h-[calc(100vh-3rem)] flex-col justify-center overflow-hidden pt-14 pb-16 transition-colors duration-300 sm:pt-16 sm:pb-20 ${
+        isDark ? "bg-[#0A2472] text-[#F8FAFC]" : "bg-white text-[#1D1D1F]"
+      }`}
     >
-      {/* React Bits Pro CircuitFlash Background */}
-      <CircuitFlash className="z-0 opacity-80" />
+      {/* Subtle Apple Keynote Radial Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/3 h-[440px] w-[760px] -translate-x-1/2 rounded-full blur-[120px]"
+        style={{
+          background: isDark
+            ? "radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, rgba(37, 99, 235, 0.14) 55%, transparent 78%)"
+            : "radial-gradient(ellipse at center, rgba(0, 113, 227, 0.08) 0%, transparent 72%)"
+        }}
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-[1120px] px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* LEFT COLUMN */}
+          {/* Left Column: Editorial Headline, Bio, CTAs & Social Dock */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-start text-left lg:col-span-7"
           >
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              className="badge h-auto gap-2 rounded-full border border-[#FF6D3F]/20 bg-[#FFF0EB] px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#FF6D3F]"
+            <div
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-medium tracking-wide ${
+                isDark
+                  ? "border-white/18 bg-[#123999] text-[#BFDBFE]"
+                  : "border-black/10 bg-[#F5F7FC] text-[#6E6E73]"
+              }`}
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF6D3F]" aria-hidden="true" />
-              <span>STATUS: OPEN TO VAPT &amp; APPSEC ROLES · {PROFILE.shortLocation}</span>
-            </motion.div>
+              <span className="h-2 w-2 rounded-full bg-[#30D158]" aria-hidden="true" />
+              <span>OPEN TO VAPT &amp; APPSEC ROLES · {PROFILE.shortLocation}</span>
+            </div>
 
-            {/* React Bits TechText */}
             <div className="mt-5">
               <TechText
                 text={PROFILE.name}
-                className="text-4xl leading-[1.04] sm:text-5xl lg:text-[3.35rem]"
+                dark={isDark}
+                className="justify-start text-4xl leading-[1.03] sm:text-5xl xl:text-[4rem]"
               />
             </div>
 
-            {/* React Bits RotatingText + DaisyUI Badge */}
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-base font-medium sm:text-lg">
-              <span className="text-[#4B5563]">Role Focus:</span>
-              <span className="badge h-auto rounded-full border-0 bg-[#D3E3FD] px-4 py-1.5 text-sm font-semibold text-[#0B57D0]">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium sm:text-base">
+              <span className={isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}>Specializing in</span>
+              <span
+                className={`rounded-full border px-3.5 py-1 text-xs font-semibold sm:text-sm ${
+                  isDark
+                    ? "border-[#38BDF8]/35 bg-[#123999] text-[#38BDF8]"
+                    : "border-[#0071E3]/20 bg-[#0071E3]/10 text-[#0071E3]"
+                }`}
+              >
                 <RotatingText texts={ROTATING_ROLES} />
               </span>
             </div>
 
-            {/* Headline & Subheadline */}
-            <h2 className="mt-5 text-xl font-semibold tracking-tight text-[#111827] sm:text-2xl">
-              Securing Modern Applications{" "}
-              <span className="text-[#0B57D0]">Before Attackers Strike.</span>
+            <h2
+              className={`mt-5 max-w-xl text-2xl font-semibold tracking-[-0.025em] sm:text-3xl sm:leading-tight ${
+                isDark ? "text-[#F8FAFC]" : "text-[#1D1D1F]"
+              }`}
+            >
+              Securing modern applications{" "}
+              <span
+                className={
+                  isDark
+                    ? "bg-gradient-to-r from-[#38BDF8] via-[#93C5FD] to-[#FF9F0A] bg-clip-text text-transparent"
+                    : "bg-gradient-to-r from-[#0071E3] to-[#5E5CE6] bg-clip-text text-transparent"
+                }
+              >
+                before attackers strike.
+              </span>
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            <p
+              className={`mt-4 max-w-[54ch] text-sm leading-relaxed sm:text-base ${
+                isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"
+              }`}
+            >
               Cybersecurity &amp; Application Security Engineer (
-              <strong className="font-semibold text-[#111827]">
+              <strong className={isDark ? "font-semibold text-white" : "font-semibold text-[#1D1D1F]"}>
                 B.E. CSE Cyber Security, 2022–2026
               </strong>
-              ) specializing in <strong className="font-semibold text-[#111827]">VAPT</strong>,{" "}
-              <strong className="font-semibold text-[#111827]">OWASP Top 10</strong> remediation,{" "}
-              <strong className="font-semibold text-[#111827]">REST API Security</strong>, and{" "}
-              <strong className="font-semibold text-[#111827]">SHA-256 Blockchain Integrity</strong>{" "}
-              systems.
+              ) focused on{" "}
+              <strong className={isDark ? "font-semibold text-white" : "font-semibold text-[#1D1D1F]"}>
+                VAPT
+              </strong>
+              ,{" "}
+              <strong className={isDark ? "font-semibold text-white" : "font-semibold text-[#1D1D1F]"}>
+                OWASP Top 10
+              </strong>{" "}
+              remediation,{" "}
+              <strong className={isDark ? "font-semibold text-white" : "font-semibold text-[#1D1D1F]"}>
+                REST API Security
+              </strong>
+              , and{" "}
+              <strong className={isDark ? "font-semibold text-white" : "font-semibold text-[#1D1D1F]"}>
+                SHA-256 Blockchain Integrity
+              </strong>
+              .
             </p>
 
-            {/* Key Metrics Strip */}
-            <div className="mt-6 grid max-w-md grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-[#0B57D0]/12 bg-[#F6F8FC] px-3.5 py-2.5">
-                <p className="text-xl font-bold text-[#0B57D0]">
-                  <NumberTicker value={8.0} decimals={1} />
-                </p>
-                <p className="text-[11px] font-medium text-[#4B5563]">B.E. CyberSec CGPA</p>
-              </div>
-              <div className="rounded-2xl border border-[#0B57D0]/12 bg-[#F6F8FC] px-3.5 py-2.5">
-                <p className="text-xl font-bold text-[#111827]">
-                  <NumberTicker value={2} />
-                </p>
-                <p className="text-[11px] font-medium text-[#4B5563]">Security Internships</p>
-              </div>
-              <div className="rounded-2xl border border-[#FF6D3F]/15 bg-[#FFF0EB]/65 px-3.5 py-2.5">
-                <p className="text-xl font-bold text-[#FF6D3F]">
-                  <NumberTicker value={3} suffix="+" />
-                </p>
-                <p className="text-[11px] font-medium text-[#4B5563]">IBM &amp; Oracle Certs</p>
-              </div>
-            </div>
-
-            {/* 3D Actions: Magic UI ShimmerButton + DaisyUI btn + Modal */}
+            {/* Apple HIG Pill Actions */}
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <ShimmerButton
                 type="button"
                 onClick={onOpenResume}
-                className="rounded-full bg-[#0B57D0] px-6 py-3 text-sm font-semibold text-white shadow-[0_5px_0_#0842A0,0_12px_24px_-8px_rgba(11,87,208,0.45)] active:translate-y-1 active:shadow-none"
+                className="rounded-full bg-[#0071E3] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ED]"
               >
                 <Download className="h-4 w-4" />
                 Download CV
@@ -198,7 +208,11 @@ export default function HeroSection({ onOpenResume }) {
               <button
                 type="button"
                 onClick={() => enquiryDialogRef.current?.showModal()}
-                className="btn h-auto rounded-full border border-[#FF6D3F]/30 bg-[#FFF0EB] px-6 py-3 text-sm font-semibold text-[#FF6D3F] shadow-[0_4px_0_rgba(255,109,63,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#FF6D3F] hover:text-white active:translate-y-1 active:shadow-none"
+                className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition ${
+                  isDark
+                    ? "border-white/20 text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/10"
+                    : "border-[#0071E3]/30 text-[#0071E3] hover:bg-[#0071E3]/8"
+                }`}
               >
                 <MessageSquarePlus className="h-4 w-4" />
                 Enquiry
@@ -206,43 +220,56 @@ export default function HeroSection({ onOpenResume }) {
 
               <motion.a
                 href="#projects"
-                whileHover={{ x: 3 }}
-                className="inline-flex items-center gap-1 px-2 py-2 text-sm font-semibold text-[#0B57D0] hover:underline"
+                whileHover={{ x: 2 }}
+                className={`inline-flex items-center gap-0.5 px-1 py-2 text-sm font-medium hover:underline ${
+                  isDark ? "text-[#38BDF8]" : "text-[#0071E3]"
+                }`}
               >
                 <span>Inspect Projects</span>
                 <ChevronRight className="h-4 w-4" />
               </motion.a>
             </div>
 
-            {/* Social Links: DaisyUI join + tooltips + CopyButton */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <div className="join rounded-full border border-[#0B57D0]/15 bg-[#F6F8FC] p-1 shadow-xs">
+            {/* Social Links & 1-Click Copy */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <div
+                className={`inline-flex items-center rounded-full border p-1 ${
+                  isDark
+                    ? "border-white/15 bg-[#0E328C]"
+                    : "border-black/[0.08] bg-[#F5F7FC]"
+                }`}
+              >
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  data-tip="GitHub Profile"
-                  className="btn btn-sm join-item tooltip rounded-full border-0 bg-transparent text-[#111827] hover:bg-white hover:text-[#0B57D0]"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    isDark ? "text-[#F8FAFC] hover:bg-white/10" : "text-[#1D1D1F] hover:bg-white"
+                  }`}
                 >
-                  <IconBrandGithub className="h-4 w-4" />
-                  <span className="hidden text-xs sm:inline">GitHub</span>
+                  <IconBrandGithub className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">GitHub</span>
                 </a>
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  data-tip="LinkedIn Profile"
-                  className="btn btn-sm join-item tooltip rounded-full border-0 bg-transparent text-[#111827] hover:bg-white hover:text-[#0B57D0]"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    isDark ? "text-[#F8FAFC] hover:bg-white/10" : "text-[#1D1D1F] hover:bg-white"
+                  }`}
                 >
-                  <IconBrandLinkedin className="h-4 w-4" />
-                  <span className="hidden text-xs sm:inline">LinkedIn</span>
+                  <IconBrandLinkedin className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">LinkedIn</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  data-tip="Send Email"
-                  className="btn btn-sm join-item tooltip rounded-full border-0 bg-transparent font-mono text-xs text-[#111827] hover:bg-white hover:text-[#FF6D3F]"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs transition ${
+                    isDark
+                      ? "text-[#BFDBFE] hover:bg-white/10 hover:text-white"
+                      : "text-[#6E6E73] hover:bg-white hover:text-[#1D1D1F]"
+                  }`}
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span className="hidden md:inline">{PROFILE.email}</span>
@@ -252,103 +279,192 @@ export default function HeroSection({ onOpenResume }) {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: 3D Layered Stage (OrbitingCircles + Solid Unshaped Blob + Transparent Portrait + 5 Floating Role Chips) */}
+          {/* Right Column: Spatial Security HUD + Xcode Inspector + Bento Metrics */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="perspective-1200 relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:col-span-6"
-            onMouseMove={handleStageMove}
-            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-4 lg:col-span-5"
           >
+            {/* Interactive AR/VR Spatial Security HUD */}
             <div
-              className="preserve-3d relative flex h-[400px] w-full items-end justify-center transition-transform duration-200 ease-out sm:h-[440px]"
-              style={
-                !prefersReduced
-                  ? { transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }
-                  : undefined
-              }
+              onPointerMove={handleHudMove}
+              onPointerLeave={() => setHudTilt({ yaw: 0, pitch: 0 })}
+              className={`perspective-1200 relative flex h-44 items-center justify-center overflow-hidden rounded-[24px] border p-5 ${
+                isDark ? "border-white/18 bg-[#0E328C]" : "border-black/[0.08] bg-[#F5F7FC]"
+              }`}
             >
-              {/* Outer OrbitingCircles */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#38BDF8]/40 transition-transform duration-100"
+                style={{
+                  transform: `translate3d(${hudTilt.yaw * 0.6}px, ${-hudTilt.pitch * 0.6}px, 0) rotateX(${hudTilt.pitch}deg) rotateY(${hudTilt.yaw}deg)`
+                }}
+              />
+              <div
+                className={`pointer-events-none relative flex w-full max-w-[260px] flex-col items-center rounded-2xl border px-5 py-4 text-center backdrop-blur-md transition-transform duration-100 ${
+                  isDark ? "border-white/20 bg-[#123999]/90" : "border-black/10 bg-white/90 shadow-sm"
+                }`}
+                style={{
+                  transform: `translate3d(${hudTilt.yaw}px, ${-hudTilt.pitch}px, 0) rotateX(${hudTilt.pitch * 0.5}deg) rotateY(${hudTilt.yaw * 0.5}deg)`
+                }}
               >
-                <div className="h-[340px] w-[340px] rounded-full border border-dashed border-[#0B57D0]/20 sm:h-[380px] sm:w-[380px]" />
-                <OrbitingCircles radius={175} duration={24} delay={0}>
-                  <ShieldAlert className="h-4 w-4 text-[#0B57D0]" />
-                </OrbitingCircles>
-                <OrbitingCircles radius={175} duration={24} delay={12} reverse>
-                  <KeyRound className="h-4 w-4 text-[#FF6D3F]" />
-                </OrbitingCircles>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#30D158]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
+                  APPSEC SPATIAL HUD
+                </span>
+                <p className={`mt-1 text-xs font-medium ${isDark ? "text-white" : "text-[#1D1D1F]"}`}>
+                  VAPT · API Auth · SHA-256
+                </p>
+                <span className={`mt-1 font-mono text-[10px] ${isDark ? "text-[#93C5FD]" : "text-[#6E6E73]"}`}>
+                  YAW {hudTilt.yaw}° · PITCH {hudTilt.pitch}°
+                </span>
+              </div>
+            </div>
+
+            {/* Xcode / macOS Quick Security Inspector */}
+            <div
+              className={`overflow-hidden rounded-[22px] text-left ${
+                isDark ? "macos-window-dark" : "macos-window-light"
+              }`}
+            >
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${
+                  isDark ? "border-white/15 bg-[#123999]" : "border-black/[0.06] bg-[#F5F7FC]"
+                }`}
+              >
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+                </div>
+
+                <div className="flex flex-wrap justify-end gap-1">
+                  {SECURITY_CHIPS.map((chip) => {
+                    const Icon = chip.icon;
+                    const active = activeChip.label === chip.label;
+                    return (
+                      <button
+                        key={chip.label}
+                        type="button"
+                        onClick={() => setActiveChip(chip)}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium transition ${
+                          active
+                            ? "bg-[#38BDF8] text-[#0A2472]"
+                            : isDark
+                              ? "text-[#BFDBFE] hover:bg-white/10 hover:text-white"
+                              : "text-[#6E6E73] hover:bg-black/[0.06] hover:text-[#1D1D1F]"
+                        }`}
+                      >
+                        <Icon className="h-3 w-3 shrink-0" />
+                        <span>{chip.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Layer 1: Solid Unshaped 3D Blob (translateZ(20px)) */}
-              <div
-                aria-hidden="true"
-                style={{
-                  transform: "translateZ(20px)",
-                  borderRadius: "62% 38% 46% 54% / 60% 44% 56% 40%",
-                  background: "linear-gradient(135deg, #0B57D0 0%, #3B82F6 62%, #FF6D3F 100%)"
-                }}
-                className="absolute bottom-2 h-[290px] w-[300px] shadow-[0_24px_48px_-14px_rgba(11,87,208,0.42)] sm:h-[330px] sm:w-[345px]"
-              />
-
-              {/* Layer 2: Transparent Cutout Portrait Overlapping Top Edge (translateZ(50px)) */}
-              <img
-                src={PROFILE.heroImage}
-                alt={`${PROFILE.displayName} — Application Security and VAPT Engineer`}
-                width="400"
-                height="335"
-                loading="eager"
-                fetchPriority="high"
-                style={{ transform: "translateZ(50px)" }}
-                className="relative z-10 max-h-[375px] w-auto object-contain drop-shadow-[0_20px_26px_rgba(17,24,39,0.2)] sm:max-h-[420px]"
-              />
-
-              {/* Layer 3: 5 Floating 3D Responsibility Chips (translateZ(80px)) */}
-              {FLOATING_RESPONSIBILITIES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.label}
-                    data-tip={item.tip}
-                    style={{
-                      transform: "translateZ(80px)",
-                      "--float-dur": item.dur,
-                      "--float-delay": item.delay
-                    }}
-                    tabIndex={0}
-                    className={`animate-float-3d tooltip tooltip-top badge absolute z-20 h-auto cursor-pointer gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-[0_10px_24px_-6px_rgba(17,24,39,0.16)] transition-transform duration-200 hover:scale-108 focus:scale-108 ${item.pos} ${item.tone}`}
+              <div className="px-4 py-3.5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeChip.label}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="space-y-1.5"
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span>{item.label}</span>
-                  </div>
-                );
-              })}
+                    <div className="flex items-center gap-2 font-mono text-[11px] text-[#30D158]">
+                      <Terminal className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">$ {activeChip.cmd}</span>
+                    </div>
+                    <p className={`text-xs leading-relaxed ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                      <strong className={isDark ? "font-medium text-white" : "font-medium text-[#1D1D1F]"}>
+                        {activeChip.label}:
+                      </strong>{" "}
+                      {activeChip.detail}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* 3-Tile Bento Metrics */}
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className={`${isDark ? "apple-bento-dark" : "apple-bento-light"} rounded-2xl px-3 py-3`}>
+                <p className="text-xl font-semibold tracking-tight text-[#38BDF8]">
+                  <NumberTicker value={8.0} decimals={1} />
+                </p>
+                <p className={`text-[10px] font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                  CyberSec CGPA
+                </p>
+              </div>
+              <div className={`${isDark ? "apple-bento-dark" : "apple-bento-light"} rounded-2xl px-3 py-3`}>
+                <p className={`text-xl font-semibold tracking-tight ${isDark ? "text-white" : "text-[#1D1D1F]"}`}>
+                  <NumberTicker value={2} />
+                </p>
+                <p className={`text-[10px] font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                  Internships
+                </p>
+              </div>
+              <div className={`${isDark ? "apple-bento-dark" : "apple-bento-light"} rounded-2xl px-3 py-3`}>
+                <p className="text-xl font-semibold tracking-tight text-[#30D158]">
+                  <NumberTicker value={3} suffix="+" />
+                </p>
+                <p className={`text-[10px] font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
+                  IBM &amp; Oracle
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
+
+        {/* Scroll-Down Cue */}
+        <div className="mt-10 flex justify-center lg:justify-start">
+          <motion.a
+            href="#about"
+            animate={prefersReduced ? undefined : { y: [0, 4, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            className={`inline-flex items-center gap-1 text-xs font-medium transition ${
+              isDark ? "text-[#93C5FD] hover:text-white" : "text-[#6E6E73] hover:text-[#1D1D1F]"
+            }`}
+          >
+            <span>Explore Portfolio</span>
+            <ChevronDown className="h-3.5 w-3.5" />
+          </motion.a>
+        </div>
       </div>
 
-      {/* DaisyUI Enquiry Modal */}
-      <dialog ref={enquiryDialogRef} className="modal">
-        <div className="modal-box rounded-[28px] bg-white p-8 text-[#111827] shadow-2xl">
+      {/* Apple Sheet Enquiry Modal */}
+      <dialog ref={enquiryDialogRef} className="modal backdrop-blur-sm">
+        <div
+          className={`modal-box rounded-[28px] border p-8 shadow-2xl ${
+            isDark
+              ? "border-white/18 bg-[#123999] text-[#F8FAFC]"
+              : "border-black/10 bg-white text-[#1D1D1F]"
+          }`}
+        >
           <h3 className="text-xl font-semibold tracking-tight">Send an Enquiry</h3>
-          <p className="mt-1 text-xs text-[#4B5563]">
+          <p className={`mt-1 text-xs ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
             Reach out for VAPT, Application Security, or project collaboration.
           </p>
 
           <form onSubmit={submitEnquiry} className="mt-5 space-y-4" noValidate>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#4B5563]" htmlFor="hero-inq-cat">
+              <label
+                className={`mb-1.5 block text-xs font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}
+                htmlFor="hero-inq-cat"
+              >
                 Inquiry category
               </label>
               <select
                 id="hero-inq-cat"
                 value={inqCategory}
                 onChange={(e) => setInqCategory(e.target.value)}
-                className="select w-full rounded-2xl border-0 bg-[#F6F8FC] text-sm text-[#111827] focus:outline-2 focus:outline-[#0B57D0]"
+                className={`select w-full rounded-2xl border text-sm focus:border-[#38BDF8] focus:outline-none ${
+                  isDark
+                    ? "border-white/15 bg-[#0A2472] text-[#F8FAFC]"
+                    : "border-black/10 bg-[#F5F7FC] text-[#1D1D1F]"
+                }`}
               >
                 {INQUIRY_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -359,7 +475,10 @@ export default function HeroSection({ onOpenResume }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#4B5563]" htmlFor="hero-inq-name">
+              <label
+                className={`mb-1.5 block text-xs font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}
+                htmlFor="hero-inq-name"
+              >
                 Your name
               </label>
               <input
@@ -368,12 +487,19 @@ export default function HeroSection({ onOpenResume }) {
                 value={inqName}
                 onChange={(e) => setInqName(e.target.value)}
                 placeholder="Hiring manager or team lead"
-                className="input w-full rounded-2xl border-0 bg-[#F6F8FC] text-sm text-[#111827] focus:outline-2 focus:outline-[#0B57D0]"
+                className={`input w-full rounded-2xl border text-sm focus:border-[#38BDF8] focus:outline-none ${
+                  isDark
+                    ? "border-white/15 bg-[#0A2472] text-[#F8FAFC] placeholder:text-[#93C5FD]/60"
+                    : "border-black/10 bg-[#F5F7FC] text-[#1D1D1F]"
+                }`}
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#4B5563]" htmlFor="hero-inq-email">
+              <label
+                className={`mb-1.5 block text-xs font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}
+                htmlFor="hero-inq-email"
+              >
                 Email address
               </label>
               <input
@@ -382,12 +508,19 @@ export default function HeroSection({ onOpenResume }) {
                 value={inqEmail}
                 onChange={(e) => setInqEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="input w-full rounded-2xl border-0 bg-[#F6F8FC] text-sm text-[#111827] focus:outline-2 focus:outline-[#0B57D0]"
+                className={`input w-full rounded-2xl border text-sm focus:border-[#38BDF8] focus:outline-none ${
+                  isDark
+                    ? "border-white/15 bg-[#0A2472] text-[#F8FAFC] placeholder:text-[#93C5FD]/60"
+                    : "border-black/10 bg-[#F5F7FC] text-[#1D1D1F]"
+                }`}
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#4B5563]" htmlFor="hero-inq-msg">
+              <label
+                className={`mb-1.5 block text-xs font-medium ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}
+                htmlFor="hero-inq-msg"
+              >
                 Message
               </label>
               <textarea
@@ -396,7 +529,11 @@ export default function HeroSection({ onOpenResume }) {
                 value={inqMsg}
                 onChange={(e) => setInqMsg(e.target.value)}
                 placeholder="Role details or assessment scope"
-                className="textarea w-full rounded-2xl border-0 bg-[#F6F8FC] text-sm text-[#111827] focus:outline-2 focus:outline-[#0B57D0]"
+                className={`textarea w-full rounded-2xl border text-sm focus:border-[#38BDF8] focus:outline-none ${
+                  isDark
+                    ? "border-white/15 bg-[#0A2472] text-[#F8FAFC] placeholder:text-[#93C5FD]/60"
+                    : "border-black/10 bg-[#F5F7FC] text-[#1D1D1F]"
+                }`}
               />
             </div>
 
@@ -404,13 +541,15 @@ export default function HeroSection({ onOpenResume }) {
               <button
                 type="button"
                 onClick={() => enquiryDialogRef.current?.close()}
-                className="rounded-full px-5 py-2.5 text-xs font-medium text-[#4B5563] hover:bg-[#F6F8FC]"
+                className={`rounded-full px-5 py-2.5 text-xs font-medium ${
+                  isDark ? "text-[#A1A1A6] hover:bg-white/10" : "text-[#6E6E73] hover:bg-[#F5F5F7]"
+                }`}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-[#0B57D0] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#0842a0]"
+                className="rounded-full bg-[#0071E3] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#0077ED]"
               >
                 Compose Email
               </button>

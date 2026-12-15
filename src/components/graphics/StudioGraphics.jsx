@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * Animated 3-Colour Concept SVG Icons & Diagrams
@@ -217,6 +217,143 @@ export function CertSealSvg({ issuer, className = "h-11 w-11" }) {
       <circle cx="22" cy="19" r="10" fill={isOracle ? "#FF6D3F" : "#0B57D0"} />
       <circle cx="22" cy="19" r="4.5" fill="#FFFFFF" />
       <path d="M17 28L15 37L22 33.5L29 37L27 28" fill={isOracle ? "#0B57D0" : "#FF6D3F"} />
+    </motion.svg>
+  );
+}
+
+/**
+ * Interactive Hero Cybersecurity Radar, Network Nodes & AppSec Shield SVG.
+ */
+export function HeroCyberShieldSvg({ className = "h-[310px] w-[310px] sm:h-[350px] sm:w-[350px]" }) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.svg
+      viewBox="0 0 360 360"
+      fill="none"
+      className={className}
+      whileHover={prefersReduced ? undefined : { scale: 1.04 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+      role="img"
+      aria-label="Animated Cybersecurity VAPT Radar and AppSec Shield"
+    >
+      <defs>
+        <radialGradient id="heroShieldGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+          <stop offset="65%" stopColor="#D3E3FD" stopOpacity="0.82" />
+          <stop offset="100%" stopColor="#0B57D0" stopOpacity="0.08" />
+        </radialGradient>
+        <linearGradient id="radarArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF6D3F" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#0B57D0" stopOpacity="0.2" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Dashed Telemetry Ring */}
+      <motion.circle
+        cx="180"
+        cy="180"
+        r="146"
+        stroke="#FFFFFF"
+        strokeOpacity="0.55"
+        strokeWidth="1.5"
+        strokeDasharray="8 8"
+        animate={prefersReduced ? undefined : { rotate: 360 }}
+        transition={prefersReduced ? undefined : { duration: 28, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "180px 180px" }}
+      />
+
+      {/* Middle Rotating Radar Sweep Arc */}
+      <motion.g
+        animate={prefersReduced ? undefined : { rotate: 360 }}
+        transition={prefersReduced ? undefined : { duration: 7, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "180px 180px" }}
+      >
+        <circle
+          cx="180"
+          cy="180"
+          r="116"
+          stroke="#FFFFFF"
+          strokeOpacity="0.32"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M180 64 A116 116 0 0 1 286 132"
+          stroke="url(#radarArcGrad)"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <circle cx="286" cy="132" r="4.5" fill="#FF6D3F" />
+      </motion.g>
+
+      {/* Flowing Network Packet Traces to 4 Perimeter Nodes */}
+      <path d="M180 180 L76 98" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="1.8" className="animate-svg-flow" />
+      <path d="M180 180 L284 98" stroke="#FFF0EB" strokeOpacity="0.85" strokeWidth="1.8" className="animate-svg-flow" />
+      <path d="M180 180 L76 262" stroke="#D3E3FD" strokeOpacity="0.85" strokeWidth="1.8" className="animate-svg-flow" />
+      <path d="M180 180 L284 262" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="1.8" className="animate-svg-flow" />
+
+      {/* 4 Animated Security Perimeter Nodes */}
+      {[
+        { cx: 76, cy: 98, fill: "#FFFFFF", dot: "#0B57D0", delay: 0 },
+        { cx: 284, cy: 98, fill: "#FFF0EB", dot: "#FF6D3F", delay: 0.4 },
+        { cx: 76, cy: 262, fill: "#D3E3FD", dot: "#0B57D0", delay: 0.8 },
+        { cx: 284, cy: 262, fill: "#FFFFFF", dot: "#FF6D3F", delay: 1.2 }
+      ].map((n, idx) => (
+        <motion.g
+          key={idx}
+          animate={prefersReduced ? undefined : { scale: [1, 1.14, 1] }}
+          transition={prefersReduced ? undefined : { duration: 2.4, delay: n.delay, repeat: Infinity }}
+          style={{ transformOrigin: `${n.cx}px ${n.cy}px` }}
+        >
+          <circle cx={n.cx} cy={n.cy} r="14" fill={n.fill} />
+          <circle cx={n.cx} cy={n.cy} r="5.5" fill={n.dot} />
+        </motion.g>
+      ))}
+
+      {/* Pulsing Inner Shield Halo */}
+      <circle
+        cx="180"
+        cy="180"
+        r="86"
+        fill="url(#heroShieldGlow)"
+        className="animate-svg-pulse"
+      />
+
+      {/* Centerpiece AppSec Shield */}
+      <motion.g
+        animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
+        transition={prefersReduced ? undefined : { duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <path
+          d="M180 106L238 130V176C238 214 213 243 180 256C147 243 122 214 122 176V130L180 106Z"
+          fill="#FFFFFF"
+          stroke="#0B57D0"
+          strokeWidth="3.5"
+        />
+        <path
+          d="M180 118L226 137V175C226 205 206 229 180 240C154 229 134 205 134 175V137L180 118Z"
+          fill="#F6F8FC"
+        />
+
+        {/* Animated Security Padlock + Verified Check */}
+        <rect x="157" y="168" width="46" height="36" rx="9" fill="#0B57D0" />
+        <path
+          d="M167 168V157C167 149.8 172.8 144 180 144C187.2 144 193 149.8 193 157V168"
+          stroke="#FF6D3F"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <motion.path
+          d="M171 186L177 192L190 179"
+          stroke="#FFFFFF"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={prefersReduced ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.9, delay: 0.25 }}
+        />
+      </motion.g>
     </motion.svg>
   );
 }

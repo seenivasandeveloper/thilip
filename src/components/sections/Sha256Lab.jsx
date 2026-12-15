@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, CheckCircle2, RotateCcw, Shield, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { RevealInOut } from "../ui/MotionPrimitives";
+import { useSectionDark } from "../../lib/ThemeContext";
 
 const SAMPLE_CONFIG = `server.port=8443
 tls.enforce=true
@@ -24,6 +25,7 @@ async function computeSha256(arrayBuffer) {
 }
 
 export default function Sha256Lab() {
+  const isDark = useSectionDark("dark");
   const [payload, setPayload] = useState(SAMPLE_CONFIG);
   const [sourceName, setSourceName] = useState("payload-config.txt");
   const [fileHint, setFileHint] = useState("Upload any local file or edit config below");
@@ -161,205 +163,306 @@ export default function Sha256Lab() {
   }
 
   return (
-    <section id="simulator" className="bg-[#F6F8FC] py-24 sm:py-28">
+    <section
+      id="simulator"
+      className={`py-24 transition-colors duration-300 sm:py-28 ${
+        isDark ? "bg-[#0A2472] text-[#F8FAFC]" : "bg-[#F5F7FC] text-[#1D1D1F]"
+      }`}
+    >
       <div className="mx-auto w-full max-w-[1040px] px-6">
-        <RevealInOut className="mx-auto mb-14 max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-[#FFF0EB] px-3.5 py-1 text-xs font-semibold text-[#FF6D3F]">
+        <RevealInOut className="mx-auto mb-12 max-w-2xl text-center">
+          <span
+            className={`inline-block rounded-full border px-3.5 py-1 text-xs font-medium ${
+              isDark
+                ? "border-white/15 bg-[#123999] text-[#38BDF8]"
+                : "border-black/[0.08] bg-white text-[#0071E3]"
+            }`}
+          >
             Interactive Lab
           </span>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-4xl">
+          <h2
+            className={`mt-4 text-3xl font-semibold tracking-[-0.025em] sm:text-4xl ${
+              isDark ? "text-[#F8FAFC]" : "text-[#1D1D1F]"
+            }`}
+          >
             SHA-256 + Blockchain Integrity Checker
           </h2>
-          <p className="mt-3 text-base text-[#5F6368]">
+          <p className={`mt-3 text-base ${isDark ? "text-[#BFDBFE]" : "text-[#6E6E73]"}`}>
             Browser-native Web Crypto API demonstration. Hash a file or payload, anchor blocks, and test tamper detection.
           </p>
         </RevealInOut>
 
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <RevealInOut className="rounded-[32px] bg-white p-8 shadow-[0_4px_20px_-6px_rgba(11,87,208,0.06)] lg:col-span-7" delay={0.05}>
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <motion.label
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.99 }}
-                className="flex min-w-[220px] flex-1 cursor-pointer flex-col gap-0.5 rounded-2xl bg-[#F6F8FC] px-4 py-3 transition hover:bg-[#D3E3FD]/60"
-              >
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B57D0]">
-                  <Upload className="h-3.5 w-3.5" />
-                  Choose local file
-                </span>
-                <span className="font-mono text-[11px] text-[#5F6368]">{fileHint}</span>
-                <input type="file" onChange={handleFileUpload} className="hidden" />
-              </motion.label>
+        {/* Xcode / macOS Window Frame */}
+        <RevealInOut
+          delay={0.05}
+          className={`overflow-hidden rounded-[24px] ${
+            isDark ? "macos-window-dark" : "macos-window-light"
+          }`}
+        >
+          {/* macOS Window Titlebar */}
+          <div
+            className={`flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 ${
+              isDark ? "border-white/15 bg-[#123999]" : "border-black/[0.06] bg-[#F5F7FC]"
+            }`}
+          >
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+              <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+              <span className="h-3 w-3 rounded-full bg-[#28C840]" />
+            </div>
 
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 420, damping: 24 }}
-                onClick={() => {
+            <span className={`font-mono text-xs ${isDark ? "text-[#A1A1A6]" : "text-[#6E6E73]"}`}>
+              sha256-integrity-lab — {sourceName}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                initGenesis();
+                toast.info("Ledger reset to Genesis block");
+              }}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition ${
+                isDark
+                  ? "bg-white/[0.08] text-[#A1A1A6] hover:bg-white/[0.15] hover:text-white"
+                  : "bg-white text-[#6E6E73] shadow-xs hover:text-[#1D1D1F]"
+              }`}
+            >
+              <RotateCcw className="h-3 w-3" />
+              Reset Ledger
+            </button>
+          </div>
+
+          {/* Split-Pane Workbench */}
+          <div
+            className={`grid grid-cols-1 divide-y lg:grid-cols-12 lg:divide-x lg:divide-y-0 ${
+              isDark ? "divide-white/10" : "divide-black/[0.08]"
+            }`}
+          >
+            {/* Left Pane: Payload & Controls */}
+            <div className="p-6 sm:p-8 lg:col-span-7">
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <label
+                  className={`flex min-w-[220px] flex-1 cursor-pointer flex-col gap-0.5 rounded-2xl border px-4 py-3 transition ${
+                    isDark
+                      ? "border-white/15 bg-[#123999] hover:border-[#38BDF8]/50"
+                      : "border-black/[0.08] bg-[#F5F7FC] hover:border-[#0071E3]/40"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                      isDark ? "text-[#2997FF]" : "text-[#0071E3]"
+                    }`}
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    Choose local file
+                  </span>
+                  <span className={`font-mono text-[11px] ${isDark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+                    {fileHint}
+                  </span>
+                  <input type="file" onChange={handleFileUpload} className="hidden" />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFileBuffer(null);
+                    setSourceName("payload-config.txt");
+                    setFileHint("Loaded sample configuration payload");
+                    setPayload(SAMPLE_CONFIG);
+                  }}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition ${
+                    isDark
+                      ? "bg-white/[0.08] text-[#2997FF] hover:bg-white/[0.14]"
+                      : "bg-[#F5F5F7] text-[#0071E3] hover:bg-[#E8E8ED]"
+                  }`}
+                >
+                  Sample config
+                </button>
+              </div>
+
+              <textarea
+                id="sim-payload"
+                aria-label="Configuration or text payload"
+                rows={4}
+                spellCheck={false}
+                value={payload}
+                onChange={(e) => {
                   setFileBuffer(null);
                   setSourceName("payload-config.txt");
-                  setFileHint("Loaded sample configuration payload");
-                  setPayload(SAMPLE_CONFIG);
+                  setFileHint("Editing text payload directly");
+                  setPayload(e.target.value);
                 }}
-                className="rounded-full bg-[#D3E3FD]/70 px-4 py-2 text-xs font-medium text-[#0B57D0] transition hover:bg-[#D3E3FD]"
-              >
-                Sample config
-              </motion.button>
-            </div>
+                className={`w-full rounded-2xl border p-4 font-mono text-xs leading-relaxed transition focus:border-[#38BDF8] focus:outline-none ${
+                  isDark
+                    ? "border-white/15 bg-[#081D5C] text-[#F8FAFC]"
+                    : "border-black/[0.08] bg-[#F5F7FC] text-[#1D1D1F]"
+                }`}
+              />
 
-            <textarea
-              id="sim-payload"
-              aria-label="Configuration or text payload"
-              rows={4}
-              spellCheck={false}
-              value={payload}
-              onChange={(e) => {
-                setFileBuffer(null);
-                setSourceName("payload-config.txt");
-                setFileHint("Editing text payload directly");
-                setPayload(e.target.value);
-              }}
-              className="w-full rounded-2xl bg-[#F6F8FC] p-4 font-mono text-xs leading-relaxed text-[#1D1D1F] transition focus:bg-[#D3E3FD]/25 focus:outline-2 focus:outline-[#0B57D0]"
-            />
-
-            <div className="mt-4 rounded-2xl bg-[#D3E3FD]/45 p-4">
-              <span className="block text-[11px] font-medium text-[#5F6368]">Live SHA-256 Digest</span>
-              <code className="mt-1 block break-all font-mono text-xs font-medium text-[#0B57D0]">
-                {liveHash}
-              </code>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                onClick={handleCommitBlock}
-                className="rounded-full bg-[#0B57D0] px-5 py-2.5 text-xs font-medium text-white shadow-sm transition hover:bg-[#0842A0]"
-              >
-                Commit Hash
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                onClick={() => runVerification()}
-                className="rounded-full bg-[#D3E3FD]/70 px-5 py-2.5 text-xs font-medium text-[#0B57D0] transition hover:bg-[#D3E3FD]"
-              >
-                Verify Integrity
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                onClick={handleTamperTest}
-                className="rounded-full bg-[#FFF0EB] px-5 py-2.5 text-xs font-medium text-[#FF6D3F] transition hover:bg-[#FF6D3F] hover:text-white"
-              >
-                Simulate Tamper
-              </motion.button>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={verifyState.title + verifyState.status}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-                aria-live="polite"
-                className={`mt-6 rounded-2xl p-4 ${
-                  verifyState.status === "verified"
-                    ? "bg-[#e6f4ea] text-[#137333]"
-                    : verifyState.status === "tampered"
-                      ? "bg-[#fce8e6] text-[#c5221f]"
-                      : "bg-[#F6F8FC] text-[#1D1D1F]"
+              <div
+                className={`mt-4 rounded-2xl border p-4 ${
+                  isDark
+                    ? "border-[#2997FF]/25 bg-[#2997FF]/[0.07]"
+                    : "border-[#0071E3]/15 bg-[#0071E3]/[0.05]"
                 }`}
               >
-                <div className="flex items-center gap-2 font-semibold">
-                  {verifyState.status === "verified" && <CheckCircle2 className="h-4 w-4 text-[#1e8e3e]" />}
-                  {verifyState.status === "tampered" && <AlertTriangle className="h-4 w-4 text-[#d93025]" />}
-                  {verifyState.status === "idle" && <Shield className="h-4 w-4 text-[#0B57D0]" />}
-                  <span className="text-sm">{verifyState.title}</span>
-                </div>
-                <p className="mt-1 text-xs opacity-90 sm:text-sm">{verifyState.desc}</p>
+                <span className={`block text-[11px] font-medium ${isDark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+                  Live SHA-256 Digest
+                </span>
+                <code
+                  className={`mt-1 block break-all font-mono text-xs font-medium ${
+                    isDark ? "text-[#2997FF]" : "text-[#0071E3]"
+                  }`}
+                >
+                  {liveHash}
+                </code>
+              </div>
 
-                {verifyState.expected && verifyState.observed && (
-                  <div className="mt-3 space-y-1.5 border-t border-black/10 pt-2.5 font-mono text-[11px]">
-                    <div>
-                      <span className="block font-semibold">Expected:</span>
-                      <code className="break-all">{verifyState.expected}</code>
-                    </div>
-                    <div>
-                      <span className="block font-semibold">Observed:</span>
-                      <code className="break-all">{verifyState.observed}</code>
-                    </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCommitBlock}
+                  className="rounded-full bg-[#0071E3] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#0077ED]"
+                >
+                  Commit Hash
+                </button>
+                <button
+                  type="button"
+                  onClick={() => runVerification()}
+                  className={`rounded-full px-5 py-2.5 text-xs font-medium transition ${
+                    isDark
+                      ? "bg-white/[0.08] text-[#F5F5F7] hover:bg-white/[0.15]"
+                      : "bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]"
+                  }`}
+                >
+                  Verify Integrity
+                </button>
+                <button
+                  type="button"
+                  onClick={handleTamperTest}
+                  className={`rounded-full px-5 py-2.5 text-xs font-medium transition ${
+                    isDark
+                      ? "bg-[#FF453A]/15 text-[#FF453A] hover:bg-[#FF453A] hover:text-white"
+                      : "bg-[#FF3B30]/10 text-[#D70015] hover:bg-[#FF3B30] hover:text-white"
+                  }`}
+                >
+                  Simulate Tamper
+                </button>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={verifyState.title + verifyState.status}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2 }}
+                  aria-live="polite"
+                  className={`mt-6 rounded-2xl border p-4 ${
+                    verifyState.status === "verified"
+                      ? isDark
+                        ? "border-[#30D158]/30 bg-[#30D158]/10 text-[#30D158]"
+                        : "border-[#34C759]/30 bg-[#e6f4ea] text-[#137333]"
+                      : verifyState.status === "tampered"
+                        ? isDark
+                          ? "border-[#FF453A]/35 bg-[#FF453A]/12 text-[#FF453A]"
+                          : "border-[#FF3B30]/30 bg-[#fce8e6] text-[#c5221f]"
+                        : isDark
+                          ? "border-white/10 bg-[#1D1D1F] text-[#F5F5F7]"
+                          : "border-black/[0.08] bg-[#F5F5F7] text-[#1D1D1F]"
+                  }`}
+                >
+                  <div className="flex items-center gap-2 font-semibold">
+                    {verifyState.status === "verified" && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+                    {verifyState.status === "tampered" && <AlertTriangle className="h-4 w-4 shrink-0" />}
+                    {verifyState.status === "idle" && (
+                      <Shield className={`h-4 w-4 shrink-0 ${isDark ? "text-[#2997FF]" : "text-[#0071E3]"}`} />
+                    )}
+                    <span className="text-sm">{verifyState.title}</span>
                   </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </RevealInOut>
+                  <p className="mt-1 text-xs opacity-90 sm:text-sm">{verifyState.desc}</p>
 
-          <RevealInOut className="rounded-[32px] bg-white p-8 shadow-[0_4px_20px_-6px_rgba(11,87,208,0.06)] lg:col-span-5" delay={0.1}>
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <h3 className="text-base font-semibold text-[#1D1D1F]">Anchored Ledger</h3>
-              <motion.button
-                type="button"
-                whileHover={{ rotate: -15, scale: 1.05 }}
-                whileTap={{ scale: 0.94 }}
-                onClick={() => {
-                  initGenesis();
-                  toast.info("Ledger reset to Genesis block");
-                }}
-                className="inline-flex items-center gap-1 rounded-full bg-[#F6F8FC] px-3 py-1 text-xs font-medium text-[#5F6368] transition hover:bg-[#FFF0EB] hover:text-[#FF6D3F]"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset
-              </motion.button>
+                  {verifyState.expected && verifyState.observed && (
+                    <div
+                      className={`mt-3 space-y-1.5 border-t pt-2.5 font-mono text-[11px] ${
+                        isDark ? "border-white/10" : "border-black/10"
+                      }`}
+                    >
+                      <div>
+                        <span className="block font-semibold">Expected:</span>
+                        <code className="break-all">{verifyState.expected}</code>
+                      </div>
+                      <div>
+                        <span className="block font-semibold">Observed:</span>
+                        <code className="break-all">{verifyState.observed}</code>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            <ol className="max-h-[430px] space-y-3 overflow-y-auto pr-1">
-              <AnimatePresence initial={false}>
-                {chain
-                  .slice()
-                  .reverse()
-                  .map((block) => (
-                    <motion.li
-                      key={block.index}
-                      layout
-                      initial={{ opacity: 0, y: -12, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.94 }}
-                      transition={{ type: "spring", stiffness: 360, damping: 26 }}
-                      className="rounded-2xl bg-[#F6F8FC] p-4"
-                    >
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${
-                            block.index === 0
-                              ? "bg-[#FFF0EB] text-[#FF6D3F]"
-                              : "bg-[#D3E3FD] text-[#0B57D0]"
-                          }`}
-                        >
-                          {block.index === 0 ? "Block #0 (Genesis)" : `Block #${block.index} · ${block.label}`}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#5F6368]">{block.timestamp}</span>
-                      </div>
-                      <p className="break-all font-mono text-[11px] text-[#1D1D1F]">
-                        fileHash: {block.fileHash}
-                      </p>
-                      <p className="mt-1 break-all font-mono text-[11px] text-[#5F6368]">
-                        prevHash: {block.prevHash}
-                      </p>
-                    </motion.li>
-                  ))}
-              </AnimatePresence>
-            </ol>
-          </RevealInOut>
-        </div>
+            {/* Right Pane: Anchored Ledger Inspector */}
+            <div className="p-6 sm:p-8 lg:col-span-5">
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <h3 className={`text-sm font-semibold ${isDark ? "text-[#F5F5F7]" : "text-[#1D1D1F]"}`}>
+                  Anchored Ledger
+                </h3>
+                <span className={`font-mono text-[11px] ${isDark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+                  {chain.length} {chain.length === 1 ? "block" : "blocks"}
+                </span>
+              </div>
+
+              <ol className="max-h-[430px] space-y-3 overflow-y-auto pr-1">
+                <AnimatePresence initial={false}>
+                  {chain
+                    .slice()
+                    .reverse()
+                    .map((block) => (
+                      <motion.li
+                        key={block.index}
+                        layout
+                        initial={{ opacity: 0, y: -12, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.94 }}
+                        transition={{ type: "spring", stiffness: 360, damping: 26 }}
+                        className={`rounded-2xl border p-4 ${
+                          isDark
+                            ? "border-white/15 bg-[#123999]"
+                            : "border-black/[0.06] bg-[#F5F7FC]"
+                        }`}
+                      >
+                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${
+                              block.index === 0
+                                ? isDark
+                                  ? "bg-[#FF9F0A]/15 text-[#FF9F0A]"
+                                  : "bg-[#FFF0EB] text-[#C94A1E]"
+                                : isDark
+                                  ? "bg-[#2997FF]/15 text-[#2997FF]"
+                                  : "bg-[#0071E3]/10 text-[#0071E3]"
+                            }`}
+                          >
+                            {block.index === 0 ? "Block #0 (Genesis)" : `Block #${block.index} · ${block.label}`}
+                          </span>
+                          <span className={`font-mono text-[10px] ${isDark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+                            {block.timestamp}
+                          </span>
+                        </div>
+                        <p className={`break-all font-mono text-[11px] ${isDark ? "text-[#F5F5F7]" : "text-[#1D1D1F]"}`}>
+                          fileHash: {block.fileHash}
+                        </p>
+                        <p className={`mt-1 break-all font-mono text-[11px] ${isDark ? "text-[#86868B]" : "text-[#6E6E73]"}`}>
+                          prevHash: {block.prevHash}
+                        </p>
+                      </motion.li>
+                    ))}
+                </AnimatePresence>
+              </ol>
+            </div>
+          </div>
+        </RevealInOut>
       </div>
     </section>
   );

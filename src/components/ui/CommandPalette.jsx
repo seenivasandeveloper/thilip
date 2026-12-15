@@ -33,30 +33,30 @@ export default function CommandPalette({ open, onOpenChange, onSelectProject, on
     >
       <Command
         label="Spotlight Quick Navigation"
-        className="w-full max-w-lg overflow-hidden rounded-3xl border border-black/10 bg-white/95 text-[#1d1d1f] shadow-2xl backdrop-blur-xl"
+        className="w-full max-w-lg overflow-hidden rounded-[24px] border border-white/18 bg-[#0E328C]/95 text-[#F8FAFC] shadow-2xl backdrop-blur-2xl"
       >
-        <div className="flex items-center gap-2.5 border-b border-black/[0.08] px-4 py-3">
-          <Search className="h-4 w-4 text-[#5f6368]" />
+        <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3">
+          <Search className="h-4 w-4 text-[#86868B]" />
           <Command.Input
             autoFocus
             placeholder="Search sections, projects, SHA-256 lab, or CV..."
-            className="w-full bg-transparent text-sm text-[#1d1d1f] placeholder:text-[#5f6368] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#F5F5F7] placeholder:text-[#86868B] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="rounded-full bg-[#f5f5f7] px-2.5 py-0.5 font-mono text-[11px] text-[#5f6368]"
+            className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-[#A1A1A6]"
           >
             Esc
           </button>
         </div>
 
         <Command.List className="max-h-80 overflow-y-auto p-2">
-          <Command.Empty className="px-3 py-4 text-center text-sm text-[#5f6368]">
+          <Command.Empty className="px-3 py-4 text-center text-sm text-[#86868B]">
             No matching results found.
           </Command.Empty>
 
-          <Command.Group heading="Sections" className="px-2 py-1 text-[11px] font-semibold text-[#5f6368]">
+          <Command.Group heading="Sections" className="px-2 py-1 text-[11px] font-semibold text-[#86868B]">
             {[
               { label: "Home & Hero", target: "#hero" },
               { label: "About & Interactive CLI", target: "#about" },
@@ -69,7 +69,7 @@ export default function CommandPalette({ open, onOpenChange, onSelectProject, on
               <Command.Item
                 key={item.target}
                 onSelect={() => jumpTo(item.target)}
-                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#1d1d1f] aria-selected:bg-[#0071e3] aria-selected:text-white"
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#F5F5F7] aria-selected:bg-[#0071E3] aria-selected:text-white"
               >
                 <Terminal className="h-3.5 w-3.5 opacity-75" />
                 <span>{item.label}</span>

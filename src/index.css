@@ -2,68 +2,83 @@
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
-  name: "tricolor3";
+  name: "applepro";
   default: true;
-  color-scheme: "light";
+  color-scheme: "dark";
 
-  /* 60% Neutral Canvas */
-  --color-base-100: #ffffff;
-  --color-base-200: #f6f8fc;
-  --color-base-300: #e8eef7;
-  --color-base-content: #111827;
+  --color-base-100: #0a2472;
+  --color-base-200: #0e328c;
+  --color-base-300: #123999;
+  --color-base-content: #f8fafc;
 
-  /* 30% Primary Cobalt */
-  --color-primary: #0b57d0;
-  --color-primary-content: #ffffff;
+  --color-primary: #38bdf8;
+  --color-primary-content: #0a2472;
 
-  /* 10% Complementary Coral-Amber */
-  --color-secondary: #ff6d3f;
-  --color-secondary-content: #ffffff;
+  --color-secondary: #ff9f0a;
+  --color-secondary-content: #0a2472;
 
-  --color-accent: #d3e3fd;
-  --color-accent-content: #0b57d0;
+  --color-accent: #60a5fa;
+  --color-accent-content: #ffffff;
 
-  --color-neutral: #111827;
-  --color-neutral-content: #ffffff;
+  --color-neutral: #123999;
+  --color-neutral-content: #f8fafc;
 
-  --color-info: #0b57d0;
-  --color-success: #1e8e3e;
-  --color-warning: #ff6d3f;
-  --color-error: #d93025;
+  --color-info: #38bdf8;
+  --color-success: #30d158;
+  --color-warning: #ff9f0a;
+  --color-error: #ff453a;
 }
 
 @layer base {
   :root {
-    --c1-canvas: #ffffff;
-    --c1-surface: #f6f8fc;
-    --c2-cobalt: #0b57d0;
-    --c2-cobalt-soft: #d3e3fd;
-    --c3-coral: #ff6d3f;
-    --c3-coral-soft: #fff0eb;
+    --apple-dark-bg: #0a2472;
+    --apple-dark-elevated: #0e328c;
+    --apple-dark-card: #123999;
+    --apple-dark-border: rgba(255, 255, 255, 0.16);
+    --apple-blue-dark: #38bdf8;
 
-    /* Component tokens for React Bits & Magic UI */
-    --c-surface: #ffffff;
-    --c-surface-alt: #f6f8fc;
-    --c-border: rgba(11, 87, 208, 0.14);
-    --c-ink: #111827;
-    --c-muted: #4b5563;
-    --c-accent: #0b57d0;
-    --c-accent-ink: #ffffff;
-    --c-circuit-dot: rgba(11, 87, 208, 0.14);
-    --c-circuit-ray: 11, 87, 208;
-    --c-circuit-ray-2: 255, 109, 63;
+    --apple-light-bg: #ffffff;
+    --apple-light-canvas: #f5f7fc;
+    --apple-light-card: #ffffff;
+    --apple-light-border: rgba(10, 36, 114, 0.1);
+    --apple-blue-light: #0071e3;
+
+    --apple-green: #30d158;
+    --apple-orange: #ff9f0a;
+    --apple-purple: #bf5af2;
+    --apple-red: #ff453a;
+
+    /* Component tokens */
+    --c1-canvas: #0a2472;
+    --c1-surface: #0e328c;
+    --c2-cobalt: #38bdf8;
+    --c2-cobalt-soft: rgba(56, 189, 248, 0.18);
+    --c3-coral: #ff9f0a;
+    --c3-coral-soft: rgba(255, 159, 10, 0.18);
+
+    --c-surface: #123999;
+    --c-surface-alt: rgba(255, 255, 255, 0.1);
+    --c-border: rgba(255, 255, 255, 0.16);
+    --c-ink: #f8fafc;
+    --c-muted: #bfdbfe;
+    --c-accent: #38bdf8;
+    --c-accent-ink: #0a2472;
+    --c-circuit-dot: rgba(191, 219, 254, 0.18);
+    --c-circuit-ray: 56, 189, 248;
+    --c-circuit-ray-2: 255, 159, 10;
 
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--c1-canvas);
-    color: #111827;
+    background-color: #0a2472;
+    color: #f8fafc;
   }
 
   code,
@@ -161,6 +176,50 @@
 .animate-float-3d:hover,
 .animate-float-3d:focus-within {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Pro Apple Developer HIG Surfaces & Xcode Window Chrome
+   ========================================================================== */
+.apple-bento-dark {
+  background: #123999;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 16px 40px -16px rgba(4, 16, 56, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.apple-bento-dark:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.apple-bento-light {
+  background: #ffffff;
+  border: 1px solid rgba(10, 36, 114, 0.09);
+  box-shadow: 0 4px 24px -8px rgba(10, 36, 114, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.apple-bento-light:hover {
+  border-color: rgba(0, 113, 227, 0.24);
+  box-shadow: 0 12px 32px -12px rgba(10, 36, 114, 0.14);
+}
+
+.macos-window-dark {
+  background: #0e328c;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 32px 72px -20px rgba(4, 14, 50, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.macos-window-light {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {
